@@ -12,18 +12,23 @@ const isReleaseBuild = process.env.WXT_API_ENV === 'production';
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   srcDir: '.',
+  // Back Office's extension uses WXT's default dev server port (3000). Manila
+  // uses 3100 so both `npm run dev` sessions can run side by side.
+  dev: {
+    server: { port: 3100 },
+  },
   manifest: {
-    name: isReleaseBuild ? 'UpStart Back Office' : 'UpStart Back Office (dev)',
+    name: isReleaseBuild ? 'UpStart Back Office' : 'UpStart Back Office (Manila dev)',
     description:
       'Quick time tracking and expense capture for UpStart Back Office, without switching to the app.',
     version: '0.1.0',
-    // Pins the extension to a fixed ID (lmdcjchnheomncngpjhcacnnkpaekmeg) for
+    // Pins the extension to a fixed ID (aokohgcmhdgdahihoeglgohkdhnkbgoc) for
     // EVERY build, dev and release alike -- not just dev/testing. Since this
     // isn't going to the Chrome Web Store (a "release" build here just means
     // "pointed at the real API/Cognito instead of localhost", not "about to
     // publish"), there's no reason to ever drop the pinned key: doing so
     // would assign a new random ID on every reload. See dev-keys/README.md.
-    key: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyejP+Bgt8rFAYwMC+L3Qx9cMhQf96fBMDxDQMTGd54RBK5KHiIC22/H6nzAuzPQkvwXnlO8/uMckYzMkwj3Z0/wHmYXA0WbXyLODr3g2dDJj6BUqdoNw+JCkNc91DZ1Im/0fFIIcwXO3j0vweQZh1PHyF7LGV5FqpQ1lpIN7m7jJ0Y2uYKFWt6vRkENURghlYPpDrOXWlUV9j78Ye8Ej3DTlnSlSCNsRizzsNlHbxGHSFgJ9Ry1eQy9Men3xVMGit1tTSZ+QSApsp1Rz+c9ybBlstE2vUMx8LizkgQN2jAKU4z1NsmkAfgIzPs24qGZ142jtyrdHbWhdRnRWiegN/wIDAQAB',
+    key: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnyE8EKIDCuBQ3eU0sa3GuI5jPNi5OsT41sjuJmVH1DZa9ZmfP3DE6S5r89JCUZfSIkaqn383MyYutY7A0ItqFrKTLbppwQmZjINdJmu624j8O7v79TXeTN/dLrJ5Nrp4YT0QbZWH9L/E9f1xuJ+4nw3ow+4mLrIYmjL81aV9hLHoLIRVy7LHElGp45DmnHGAtdqA1I8Zkjjuluht5gX2XO/MCGDf5pXfY00Xw7k+h/vP2bVfZiLVaqPHMK6ZCMycZfV93Wad6OczCp7lsjUdJC2WIk78K73TUU3/h0gZuC39L/InNumqA8Vs3dSzhx3jtgQvoYz4IRCv0bmEtLA2BQIDAQAB',
     permissions: ['storage', 'sidePanel', 'identity'],
     // Dev builds (npm run dev/build) talk to the local API; release builds
     // (npm run build:release, WXT_API_ENV=production) talk to the real
@@ -35,7 +40,7 @@ export default defineConfig({
     // Google sign-in exchanges its code at the pool's Cognito domain (*.amazoncognito.com).
     host_permissions: isReleaseBuild
       ? ['https://api.heyupstart.com/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*']
-      : ['http://localhost:3001/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*'],
+      : ['http://localhost:3101/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*'],
     icons: {
       16: 'icon/16.png',
       32: 'icon/32.png',

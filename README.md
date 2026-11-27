@@ -49,8 +49,8 @@ login via aws-amplify).
    cd /path/to/UpStart.BackOffice
    npm run dev
    ```
-   This gives you an API at `http://localhost:3001/api` and admin at
-   `http://localhost:4201`, both seeded (`admin@upstart.test` / ADMIN).
+   This gives you an API at `http://localhost:3101/api` and admin at
+   `http://localhost:4301`, both seeded (`admin@upstart.test` / ADMIN).
 
    The API allows `chrome-extension://` origins through CORS (`api/src/main.ts`);
    `host_permissions` alone does not exempt extension pages from CORS.
@@ -97,7 +97,7 @@ If you're actively changing the Back Office API locally:
 ## Build output
 
 `npm run build` (default) talks to production. `npm run build:local` talks to
-`http://localhost:3001/api`. The extension name in Chrome shows **(dev)** for
+`http://localhost:3101/api`. The extension name in Chrome shows **(dev)** for
 local builds so you can tell which is loaded.
 
 ## Trying it out

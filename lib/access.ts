@@ -6,7 +6,6 @@ import type { AreaAction, Me, PermissionArea } from './api';
 // area in their role (a missing action checkbox counts as allowed), CLIENT accounts get nothing.
 const MODULE_AREAS: Record<string, string[]> = {
   bookings: ['bookings'],
-  care: ['care', 'visits', 'schedule'],
 };
 
 function areaEnabled(modules: string[] | undefined, area: PermissionArea): boolean {

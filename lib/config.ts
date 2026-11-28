@@ -1,7 +1,7 @@
 // Deliberately NOT keyed off Vite's built-in import.meta.env.PROD/DEV --
 // `wxt build` (the same command used for everyday local "Load unpacked"
 // testing) always runs in Vite's "production" mode, which has nothing to do
-// with whether this build should talk to the real UpStart Back Office API.
+// with whether this build should talk to the real Manila API.
 // Driven by WXT_API_ENV: `npm run build` sets production (real API);
 // `npm run build:local` omits it (localhost). Plain `npm run dev` also
 // targets localhost.
@@ -10,11 +10,11 @@ const isReleaseBuild = import.meta.env.WXT_API_ENV === 'production';
 // Port 3101 matches Manila.Platform's local dev setup (API on :3101, admin on
 // :4301 locally -- shifted +100 from UpStart Back Office so both can run side
 // by side; API listens on :3000 inside
-// its production Docker container but is reverse-proxied at api.heyupstart.com).
-export const API_BASE = isReleaseBuild ? 'https://api.heyupstart.com/api' : 'http://localhost:3101/api';
+// its production Docker container behind CloudFront at api.yourmanila.app).
+export const API_BASE = isReleaseBuild ? 'https://api.yourmanila.app/api' : 'http://localhost:3101/api';
 
 // Where a "open in app" link would point -- the Angular admin dashboard.
-export const ADMIN_BASE_URL = isReleaseBuild ? 'https://office.heyupstart.com' : 'http://localhost:4301';
+export const ADMIN_BASE_URL = isReleaseBuild ? 'https://hq.yourmanila.app' : 'http://localhost:4301';
 
 // Whether the dev-mode (x-user-email header) login path should be offered at
 // all. Mirrors DevAuthGuard on the API, which refuses dev headers outright

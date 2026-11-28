@@ -15,17 +15,13 @@ import {
   signOut,
 } from 'aws-amplify/auth';
 
-// Dev builds use Manila's own Cognito pool ("manila", client "manila-admin");
-// release builds still use UpStart Back Office's production pool until Manila
-// has a production pool of its own. Same WXT_API_ENV switch as lib/config.ts.
-const isReleaseBuild = import.meta.env.WXT_API_ENV === 'production';
+// Dev and release builds both use Manila's Cognito pool ("Manila", client
+// "manila-admin"); local and production Manila share one pool, as the admin app does.
 
 // Cognito domain for the user pool (App integration > Domain).
-export const COGNITO_DOMAIN = isReleaseBuild
-  ? 'us-west-2iljrxdk5x.auth.us-west-2.amazoncognito.com'
-  : 'manila-auth.auth.us-west-2.amazoncognito.com';
-const USER_POOL_ID = isReleaseBuild ? 'us-west-2_IlJRXdK5X' : 'us-west-2_eCcfQI5g4';
-const CLIENT_ID = isReleaseBuild ? '5oi5vfbt574mqect5psnqkqabn' : '32htqerl3oooe8bt2u4jomegbg';
+export const COGNITO_DOMAIN = 'manila-auth.auth.us-west-2.amazoncognito.com';
+const USER_POOL_ID = 'us-west-2_eCcfQI5g4';
+const CLIENT_ID = '32htqerl3oooe8bt2u4jomegbg';
 const SCOPES = 'openid profile email';
 const OAUTH_TOKENS_KEY = 'ubo_cognito_oauth_tokens';
 

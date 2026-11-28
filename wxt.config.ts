@@ -18,9 +18,9 @@ export default defineConfig({
     server: { port: 3100 },
   },
   manifest: {
-    name: isReleaseBuild ? 'UpStart Back Office' : 'UpStart Back Office (Manila dev)',
+    name: isReleaseBuild ? 'Manila' : 'Manila (dev)',
     description:
-      'Quick time tracking and expense capture for UpStart Back Office, without switching to the app.',
+      'Quick time tracking and expense capture for Manila, without switching to the app.',
     version: '0.1.0',
     // Pins the extension to a fixed ID (aokohgcmhdgdahihoeglgohkdhnkbgoc) for
     // EVERY build, dev and release alike -- not just dev/testing. Since this
@@ -32,14 +32,14 @@ export default defineConfig({
     permissions: ['storage', 'sidePanel', 'identity'],
     // Dev builds (npm run dev/build) talk to the local API; release builds
     // (npm run build:release, WXT_API_ENV=production) talk to the real
-    // UpStart Back Office API -- this is independent of whether the build
+    // Manila API -- this is independent of whether the build
     // gets published anywhere (see the `key` comment above). host_permissions
     // is what lets fetch() calls from the side panel reach these origins
     // regardless of CORS response headers. Cognito password sign-in talks to
     // the regional Cognito IdP API (same as the admin app's aws-amplify auth);
     // Google sign-in exchanges its code at the pool's Cognito domain (*.amazoncognito.com).
     host_permissions: isReleaseBuild
-      ? ['https://api.heyupstart.com/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*']
+      ? ['https://api.yourmanila.app/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*']
       : ['http://localhost:3101/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*'],
     icons: {
       16: 'icon/16.png',

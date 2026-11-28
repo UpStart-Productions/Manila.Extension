@@ -417,7 +417,7 @@ export default function TimerTab({ me }: { me: Me }) {
             </div>
           ))}
           <button className="btn-primary" onClick={handleSaveLegacy} disabled={busy}>
-            {legacyDrafts.length === 1 ? 'Save 1 entry to Back Office' : `Save ${legacyDrafts.length} entries to Back Office`}
+            {legacyDrafts.length === 1 ? 'Save 1 entry to Manila' : `Save ${legacyDrafts.length} entries to Manila`}
           </button>
         </section>
       )}

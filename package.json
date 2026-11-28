@@ -1,6 +1,6 @@
 {
-  "name": "upstart-back-office-extension",
-  "version": "0.0.1",
+  "name": "manila-extension",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,8 @@
     "zip:local": "wxt zip",
     "build:release": "npm run build",
     "zip:release": "npm run zip",
+    "build:store": "WXT_API_ENV=production WXT_STORE_BUILD=1 wxt build",
+    "zip:store": "WXT_API_ENV=production WXT_STORE_BUILD=1 wxt zip",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare"
   },

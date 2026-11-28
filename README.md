@@ -1,6 +1,6 @@
-# UpStart Back Office — Chrome extension
+# Manila — Chrome extension
 
-A side-panel extension for [UpStart Back Office](https://office.heyupstart.com):
+A side-panel extension for [Manila](https://hq.yourmanila.app):
 start/stop your timer and log an expense without switching to the app. Scaffolded
 the same way as GrovLink Web Clipper (WXT + React, MV3, Cognito email/password
 login via aws-amplify).
@@ -44,13 +44,13 @@ login via aws-amplify).
 
 ## Prerequisites
 
-1. `UpStart.BackOffice` running locally:
+1. `Manila.Platform` running locally:
    ```sh
-   cd /path/to/UpStart.BackOffice
+   cd /path/to/Manila.Platform
    npm run dev
    ```
    This gives you an API at `http://localhost:3101/api` and admin at
-   `http://localhost:4301`, both seeded (`admin@upstart.test` / ADMIN).
+   `http://localhost:4301`.
 
    The API allows `chrome-extension://` origins through CORS (`api/src/main.ts`);
    `host_permissions` alone does not exempt extension pages from CORS.
@@ -65,7 +65,7 @@ npm run build
 ```
 
 This produces `.output/chrome-mv3/` pointed at **production**
-(`api.heyupstart.com`). In Chrome:
+(`api.yourmanila.app`). In Chrome:
 
 1. Go to `chrome://extensions`
 2. Enable **Developer mode** (top right)
@@ -87,9 +87,9 @@ npm run build:local
 
 ## Local API development
 
-If you're actively changing the Back Office API locally:
+If you're actively changing the Manila API locally:
 
-1. `UpStart.BackOffice` running locally (`npm run dev` in that repo).
+1. `Manila.Platform` running locally (`npm run dev` in that repo).
 2. `npm run build:local` or `npm run dev` in this repo.
 3. Sign in with email/password (same Cognito pool) or **Use local dev login**
    with `admin@upstart.test`.
@@ -113,7 +113,7 @@ local builds so you can tell which is loaded.
 
 1. Reload the extension in `chrome://extensions` after building.
 2. Sign in with the same email and password you use at
-   `https://office.heyupstart.com`.
+   `https://hq.yourmanila.app`.
 
 Then:
 
@@ -145,7 +145,49 @@ lib/
   devAuth.ts            chrome.storage-backed dev credentials (just an email)
   config.ts             API_BASE / ADMIN_BASE_URL, keyed by WXT_API_ENV
 dev-keys/
-  extension-dev-key.pem pinned keypair for a stable extension ID (gitignored) --
-                       see dev-keys/README.md for why, and the Cognito callback
-                       URL to register once Cognito is set up
+  manila-extension-dev-key.pem — local pinned ID (gitignored); see dev-keys/README.md
 ```
+
+## Chrome Web Store
+
+### Build the upload package
+
+```sh
+npm run compile    # optional
+npm run zip:store
+```
+
+Upload the zip under `.output/` (not `zip:release` — that build still includes
+`manifest.key` for a stable local extension ID).
+
+Bump `version` in `wxt.config.ts` before each store submission.
+
+### Your checklist (dashboard)
+
+1. Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
+   (one-time $5 developer registration if needed).
+2. **New item** → upload the zip from `npm run zip:store`.
+3. **Listing:** name **Manila**, use the manifest description, screenshots of the
+   side panel (sign-in, timer, expense), and icon assets from `public/icon/`.
+4. **Privacy policy:** public URL required (identity + API access). Host your
+   policy on your site and paste the link in the dashboard.
+5. **Privacy practices / permissions:** declare auth tokens in extension storage,
+   API calls to `api.yourmanila.app`, and Cognito (`auth.yourmanila.app`,
+   `cognito-idp.us-west-2.amazonaws.com`). Justify `storage`, `sidePanel`, and
+   `identity` (timer/expense side panel + Google sign-in).
+6. Submit for review.
+
+### After the first publish
+
+The Web Store extension ID will **not** match local dev
+(`aokohgcmhdgdahihoeglgohkdhnkbgoc`). In AWS Cognito (Manila app client), add
+allowed callback and sign-out URL:
+
+`https://<store-extension-id>.chromiumapp.org/`
+
+Find the ID on the dashboard item page. Google sign-in will not work until this
+is set. Email/password via Amplify does not use that redirect. API CORS already
+allows any `chrome-extension://` origin.
+
+Later updates: run `npm run zip:store` again and upload a new version in the
+same dashboard item.

@@ -19,7 +19,7 @@ import {
 // "manila-admin"); local and production Manila share one pool, as the admin app does.
 
 // Cognito domain for the user pool (App integration > Domain).
-export const COGNITO_DOMAIN = 'manila-auth.auth.us-west-2.amazoncognito.com';
+export const COGNITO_DOMAIN = 'auth.yourmanila.app';
 const USER_POOL_ID = 'us-west-2_eCcfQI5g4';
 const CLIENT_ID = '32htqerl3oooe8bt2u4jomegbg';
 const SCOPES = 'openid profile email';

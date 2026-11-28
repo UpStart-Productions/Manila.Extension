@@ -39,8 +39,8 @@ export default defineConfig({
     // the regional Cognito IdP API (same as the admin app's aws-amplify auth);
     // Google sign-in exchanges its code at the pool's Cognito domain (*.amazoncognito.com).
     host_permissions: isReleaseBuild
-      ? ['https://api.yourmanila.app/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*']
-      : ['http://localhost:3101/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://*.amazoncognito.com/*'],
+      ? ['https://api.yourmanila.app/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://auth.yourmanila.app/*', 'https://*.amazoncognito.com/*']
+      : ['http://localhost:3101/*', 'https://cognito-idp.us-west-2.amazonaws.com/*', 'https://auth.yourmanila.app/*', 'https://*.amazoncognito.com/*'],
     icons: {
       16: 'icon/16.png',
       32: 'icon/32.png',

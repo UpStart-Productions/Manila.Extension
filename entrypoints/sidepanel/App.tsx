@@ -224,9 +224,9 @@ function LoginScreen({
   return (
     <div className="panel">
       <div className="login-wrap">
-        <img className="login-mark" src={chrome.runtime.getURL('icon/128.png')} alt="Manila" />
-        <p className="login-title">Sign in to Manila</p>
-        <p className="login-sub">Use the same email and password as the admin dashboard, or your Google account.</p>
+        <img className="login-logo" src={chrome.runtime.getURL('brand/manila-logo.svg')} alt="Manila" width="160" height="30" />
+        <p className="login-title">Sign in</p>
+        <p className="login-sub">Use the same email and password as the Manila web app, or your Google account.</p>
         <div className="login-form">
           {cognitoMode === 'login' ? (
             <>
